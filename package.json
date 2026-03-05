@@ -1,0 +1,24 @@
+{
+  "name": "binary-search-tree",
+  "version": "1.0.0",
+  "description": "",
+  "main": "bst.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TomTatertot/binary-search-tree.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/TomTatertot/binary-search-tree/issues"
+  },
+  "homepage": "https://github.com/TomTatertot/binary-search-tree#readme",
+  "dependencies": {
+    "node": "^25.8.0"
+  }
+}
