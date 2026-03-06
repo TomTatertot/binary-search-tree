@@ -25,15 +25,60 @@ class Tree {
     return root;
   }
 
+  includes(value, node = this.root) {
+    if (node === null) return false;
+
+    if (value === node.data) {
+      return true;
+    } else if (value < node.data) {
+      return this.includes(value, node.left);
+    } else {
+      return this.includes(value, node.right);
+    }
+  }
+
   insert(value, node = this.root) {
     if (node === null) return new Node(value);
 
     if (value < node.data) {
       node.left = this.insert(value, node.left);
-    } else {
+    } else if (value > node.data) {
       node.right = this.insert(value, node.right);
     }
+
     return node;
+  }
+
+  deleteItem(value, node = this.root) {
+    if (node === null) return;
+
+    if (value < node.data) {
+      node.left = this.deleteItem(value, node.left);
+    } else if (value > node.data) {
+      node.right = this.deleteItem(value, node.right);
+    } else if (value === node.data) {
+      //case 1: node is a leaf node
+      if (node.left === null && node.right === null) return null;
+      //case 2: node has one child
+      if (node.left === null) return node.right;
+      if (node.right === null) return node.left;
+
+      //case 3: if node has two children, replace node with its inorder successor
+      //find inorder succesor
+      let successor = this.inorderSuccessor(node);
+      this.deleteItem(successor.data, node);
+      node.data = successor.data
+    }
+    return node;
+  }
+
+  inorderSuccessor(node) {
+    let currNode = node.right;
+    while (currNode.left !== null) {
+      currNode = currNode.left;
+    }
+
+    return currNode;
   }
 }
 
