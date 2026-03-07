@@ -67,7 +67,7 @@ class Tree {
       //find inorder succesor
       let successor = this.inorderSuccessor(node);
       this.deleteItem(successor.data, node);
-      node.data = successor.data
+      node.data = successor.data;
     }
     return node;
   }
@@ -79,6 +79,58 @@ class Tree {
     }
 
     return currNode;
+  }
+
+  levelOrderForEach(callback, queue = [this.root]) {
+    if (typeof callback !== 'function')
+      throw new Error('Must pass in a callback function.');
+
+    if (queue.length === 0) return;
+
+    let currNode = queue.pop();
+
+    if (currNode.left) queue.unshift(currNode.left);
+
+    if (currNode.right) queue.unshift(currNode.right);
+
+    callback(currNode);
+    this.levelOrderForEach(callback, queue);
+  }
+
+  inOrderForEach(callback, node = this.root){
+    if (typeof callback !== 'function')
+      throw new Error('Must pass in a callback function.');
+
+    if (node === null)
+      return;
+
+    this.inOrderForEach(callback, node.left);
+    callback(node);
+    this.inOrderForEach(callback, node.right);
+  }
+
+  preOrderForEach(callback, node = this.root){
+    if (typeof callback !== 'function')
+      throw new Error('Must pass in a callback function.');
+
+    if (node === null)
+      return;
+
+    callback(node);
+    this.preOrderForEach(callback, node.left);
+    this.preOrderForEach(callback, node.right);
+  }
+
+  postOrderForEach(callback, node = this.root){
+    if (typeof callback !== 'function')
+      throw new Error('Must pass in a callback function.');
+
+    if (node === null)
+      return;
+
+    this.postOrderForEach(callback, node.left);
+    this.postOrderForEach(callback, node.right);
+    callback(node);
   }
 }
 

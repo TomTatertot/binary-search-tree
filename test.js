@@ -14,9 +14,24 @@ const array = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
 const test = new Tree(array);
 prettyPrint(test.root);
 console.log('----------------------------------------------');
-console.log(test.includes());
-test.insert(7);
-console.log(test.inorderSuccessor(test.root.right))
-// test.insert(2)
-test.deleteItem(8);
-prettyPrint(test.root);
+
+console.log("levelOrder");
+test.levelOrderForEach((node) => {
+  console.log(node.data);
+})
+
+console.log("inOrder");
+test.inOrderForEach((node) => {
+  console.log(node.data);
+})
+
+console.log("preOrder");
+test.preOrderForEach((node) => {
+
+  console.log(node.data);
+})
+
+console.log("postOrder");
+test.postOrderForEach((node) => {
+  console.log(node.data);
+})
