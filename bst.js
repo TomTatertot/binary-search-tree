@@ -132,6 +132,35 @@ class Tree {
     this.postOrderForEach(callback, node.right);
     callback(node);
   }
+
+  height(value, node = this.#getNode(value), nodeStack = []){
+    //find the node containing value
+    if (node === null)
+    {
+      return nodeStack.length - 1;
+    }    
+    //count edges in the longest path from that node to a leaf node.
+    nodeStack.push(node);
+    const leftHeight = this.height(value, node.left, nodeStack);
+    const rightHeight = this.height(value, node.right, nodeStack);
+    nodeStack.pop(node);
+    return leftHeight > rightHeight ? leftHeight : rightHeight; 
+  }
+
+  //returns the node with the given value 
+  #getNode(value, node = this.root){
+    if (node === null){
+      return null;
+    }
+    if (value === node.data)
+      return node;
+
+    if (value < node.data) {
+      return this.#getNode(value, node.left);
+    } else if (value > node.data) {
+      return this.#getNode(value, node.right);
+    }
+  }
 }
 
 export { Tree };

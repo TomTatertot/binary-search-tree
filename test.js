@@ -14,24 +14,27 @@ const array = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
 const test = new Tree(array);
 prettyPrint(test.root);
 console.log('----------------------------------------------');
+test.insert(9000);
+console.log(test.height(9000));
+console.log(test.height(5));
 
-console.log("levelOrder");
-test.levelOrderForEach((node) => {
-  console.log(node.data);
-})
+// console.log("levelOrder");
+// test.levelOrderForEach((node) => {
+//   console.log(node.data);
+// })
 
-console.log("inOrder");
-test.inOrderForEach((node) => {
-  console.log(node.data);
-})
+// console.log("inOrder");
+// test.inOrderForEach((node) => {
+//   console.log(node.data);
+// })
 
-console.log("preOrder");
-test.preOrderForEach((node) => {
+// console.log("preOrder");
+// test.preOrderForEach((node) => {
 
-  console.log(node.data);
-})
+//   console.log(node.data);
+// })
 
-console.log("postOrder");
-test.postOrderForEach((node) => {
-  console.log(node.data);
-})
+// console.log("postOrder");
+// test.postOrderForEach((node) => {
+//   console.log(node.data);
+// })
