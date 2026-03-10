@@ -10,50 +10,90 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
   prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true);
 };
 
-const array = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
-const test = new Tree(array);
+//Create a binary search tree from an array of random numbers with each element having a value less than 100. You can create a function that returns an array of random numbers every time you call it if you wish.
+function createRandomNumArray(size, maxValue) {
+  let randomArray = [];
+  for (let i = 0; i < size; i++) {
+    randomArray[i] = Math.floor(Math.random() * maxValue);
+  }
+  return randomArray;
+}
+let randomNums = createRandomNumArray(20, 100);
+console.log(randomNums.toString());
+let test = new Tree(randomNums);
+console.log('Tree after buildTree()');
 prettyPrint(test.root);
-test.insert(51);
-test.insert(50);
-test.insert(7000);
-test.insert(-2);
-test.insert(-3);
-test.insert(-2);
+// Confirm that the tree is balanced by calling isBalanced().
+console.log(test.isBalancedWhile());
+console.log(test.isBalancedForEach());
+console.log(test.isBalancedRecur());
 
+// Print out all elements in level, pre, post, and in order.
+let elems = 'levelOrderForEach: ';
+test.levelOrderForEach((node) => {
+  elems += node.data + ', ';
+});
+console.log(elems);
+
+elems = 'preOrderForEach: ';
+test.preOrderForEach((node) => {
+  elems += node.data + ', ';
+});
+console.log(elems);
+
+elems = 'postOrderForEach: ';
+test.postOrderForEach((node) => {
+  elems += node.data + ', ';
+});
+console.log(elems);
+
+elems = 'inOrderForEach: ';
+test.inOrderForEach((node) => {
+  elems += node.data + ', ';
+});
+console.log(elems);
+// Unbalance the tree by adding several numbers whose value is more than 100.
+test.insert(105);
+test.insert(110);
+test.insert(115);
+test.insert(125);
+test.insert(250);
+test.insert(300);
+console.log('Tree after multiple inserts');
 prettyPrint(test.root);
-console.log('----------------------------------------------');
-console.log(test.isBalancedWhile())
-console.log(test.isBalancedRecur())
-console.log(test.isBalancedForEach())
-
+// Confirm that the tree is unbalanced by calling isBalanced().
+console.log(test.isBalancedWhile());
+console.log(test.isBalancedForEach());
+console.log(test.isBalancedRecur());
+// Balance the tree by calling rebalance().
 test.reBalance();
+// Confirm that the tree is balanced by calling isBalanced().
+console.log('Tree after reBalance()');
 prettyPrint(test.root);
+console.log(test.isBalancedWhile());
+console.log(test.isBalancedForEach());
+console.log(test.isBalancedRecur());
+// Print out all elements in level, pre, post, and in order.
+elems = 'levelOrderForEach: ';
+test.levelOrderForEach((node) => {
+  elems += node.data + ', ';
+});
+console.log(elems);
 
-console.log(test.isBalancedWhile())
-console.log(test.isBalancedRecur())
-console.log(test.isBalancedForEach())
-// test.insert(9000);
-// console.log(test.height(9000));
-// console.log(test.height(8));
-// console.log(test.depth(8));
+elems = 'preOrderForEach: ';
+test.preOrderForEach((node) => {
+  elems += node.data + ', ';
+});
+console.log(elems);
 
-// console.log("levelOrder");
-// test.levelOrderForEach((node) => {
-//   console.log(node.data);
-// })
+elems = 'postOrderForEach: ';
+test.postOrderForEach((node) => {
+  elems += node.data + ', ';
+});
+console.log(elems);
 
-// console.log("inOrder");
-// test.inOrderForEach((node) => {
-//   console.log(node.data);
-// })
-
-// console.log("preOrder");
-// test.preOrderForEach((node) => {
-
-//   console.log(node.data);
-// })
-
-// console.log("postOrder");
-// test.postOrderForEach((node) => {
-//   console.log(node.data);
-// })
+elems = 'inOrderForEach: ';
+test.inOrderForEach((node) => {
+  elems += node.data + ', ';
+});
+console.log(elems);

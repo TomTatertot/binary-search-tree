@@ -214,15 +214,14 @@ class Tree {
     this.isBalancedRecur(node.left, balancedBool);
     this.isBalancedRecur(node.right, balancedBool);
     return balancedBool.value;
-
   }
 
-  reBalance(){
-    let values = [];
+  reBalance() {
+    let nodeValues = [];
     this.inOrderForEach((node) => {
-      values.push(node.data);
-    })
-    this.root = this.#sortedArrayToBSTRecur(values);
+      nodeValues.push(node.data);
+    });
+    this.root = this.#sortedArrayToBSTRecur(nodeValues);
   }
 
   //returns the node with the given value
